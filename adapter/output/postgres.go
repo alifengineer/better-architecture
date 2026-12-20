@@ -11,18 +11,18 @@ import (
 )
 
 type (
-	UserRepoImpl struct {
+	UserStoreImpl struct {
 		db *sql.DB
 	}
 )
 
-func UserStoreManagerAdapter(db *sql.DB) *UserRepoImpl {
-	return &UserRepoImpl{
+func NewUserStore(db *sql.DB) *UserStoreImpl {
+	return &UserStoreImpl{
 		db: db,
 	}
 }
 
-func (p *UserRepoImpl) CreateUser(ctx context.Context, u entity.User) error {
+func (p *UserStoreImpl) CreateUser(ctx context.Context, u entity.User) error {
 	query := `
 		INSERT INTO users (id, username, email, password)
 		VALUES ($1, $2, $3, $4)
@@ -38,7 +38,7 @@ func (p *UserRepoImpl) CreateUser(ctx context.Context, u entity.User) error {
 	return nil
 }
 
-func (p *UserRepoImpl) GetUserByID(ctx context.Context, id string) (entity.User, error) {
+func (p *UserStoreImpl) GetUserByID(ctx context.Context, id string) (entity.User, error) {
 	query := `
 		SELECT id, username, email, password
 		FROM users

@@ -10,16 +10,16 @@ var Module = fx.Module(
 	"output-adapters",
 	fx.Provide(
 		EmailProviderAdapter,
-		UserStoreManagerAdapter,
+		NewUserStore,
 		UserCreateRepositoryProvider,
 		UserGetByIDRepositoryProvider,
 	),
 )
 
-func UserCreateRepositoryProvider(repo *UserRepoImpl) user.UserCreateRepository {
+func UserCreateRepositoryProvider(repo *UserStoreImpl) user.UserCreateRepository {
 	return repo
 }
 
-func UserGetByIDRepositoryProvider(repo *UserRepoImpl) user.UserGetByIDRepository {
+func UserGetByIDRepositoryProvider(repo *UserStoreImpl) user.UserGetByIDRepository {
 	return repo
 }
